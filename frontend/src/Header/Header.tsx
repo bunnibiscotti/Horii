@@ -1,11 +1,20 @@
 import { NavLink } from "react-router-dom"
+import './Header.css'
 
 export default function Header() {
     return (
         <>
             <header>
-                <NavLink to="/">Home</NavLink>
-                <NavLink to="/news">News</NavLink>
+                <nav>
+                    <NavLink to="/">Browse</NavLink>
+                    <NavLink to="/groups">Groups</NavLink>
+                    <NavLink to="/news">News</NavLink>
+                </nav>
+
+                <div className="auth">
+                    <NavLink to="/login">Login</NavLink>
+                    <NavLink to="/signup">Sign Up</NavLink>
+                </div>
             </header>
         </>
     )

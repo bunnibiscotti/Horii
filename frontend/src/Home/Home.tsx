@@ -1,7 +1,11 @@
+import Search from "../Search/Search"
+
 export default function Home() {
     return (
         <>
-            <p>this is a test...</p> 
+            <section>
+                <Search />
+            </section>
         </>
     )
 }

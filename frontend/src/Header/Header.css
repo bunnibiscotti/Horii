@@ -1,0 +1,48 @@
+@layer main, header, components;
+
+@layer main {
+    * {
+        margin: 0;
+    }
+}
+
+@layer header {
+    header {
+        margin: 5px;
+        position: sticky;
+        top: 0;
+        background: palegreen;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        padding-left: 75px;
+        border-radius: 15px;
+    }
+}
+
+@layer components {
+    nav,
+    .auth {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .auth {
+        margin-left: auto;
+        margin-right: 20px;
+    }
+
+    a {
+        text-decoration: none;
+        color: black;
+    }
+
+    .auth a {
+        background-color: aliceblue;
+        padding: 10px;
+        margin: -5px;
+        border-radius: 10px;
+    }
+}

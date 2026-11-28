@@ -1,0 +1,38 @@
+@layer main, container, search;
+
+@layer main {
+    * {
+        margin: 0;
+    }
+}
+
+
+@layer container {
+    .search-container {
+        margin-top: 25px;
+    }
+    h3 {
+        margin-bottom: 5px;
+    }
+}
+
+@layer search {
+    section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    input {
+        width: 600px;
+        height: 35px;
+        border-radius: 10px;
+    }
+    /* section {
+        background-color: palegreen;
+        width: 250px;
+        height: 50px;
+        margin-top: 75px;
+        margin-left: 50px;
+    } */
+}
