@@ -1,10 +1,47 @@
+import { useEffect, useState } from "react"
+import Card from "./Card";
 import Search from "../Search/Search"
+import "./Home.css"
 
 export default function Home() {
+    interface Anime {
+        mal_id: number;
+        title: string;
+    }
+
+    const [topAnime, setTopAnime] = useState<Anime[]>([]);
+
+
+    useEffect(() => {
+        const fetchTopAnime = async () => {
+            try {
+                const response = await fetch("https://api.tenrai.org/v1/top/anime");
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch anime.");
+                }
+                const jRespond = await response.json();
+                setTopAnime(jRespond.data);
+            } catch (err) {
+                console.log(`${err} in fetching the response!`);
+            } finally {
+                console.log(`fetchTopAnime Completed.`)
+            }
+        }
+        fetchTopAnime();
+    }, [])
+
+
     return (
         <>
             <section>
                 <Search />
+                <br />
+            </section>
+            <section className="topAnime">
+                    {topAnime.map((anime) => {
+                        return <Card title={anime.title}/>
+                    })}
             </section>
         </>
     )

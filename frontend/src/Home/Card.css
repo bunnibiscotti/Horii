@@ -1,0 +1,17 @@
+.topAnime {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+
+/* 
+@layer components;
+
+@layer components {
+    .topAnime {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 50px;
+    }
+} */

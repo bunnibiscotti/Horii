@@ -14,7 +14,7 @@ export default function Search() {
                     <h3>Explore Animes:</h3>
                 </label>
                 <section>
-                    <form action={ searchAnime }  method='post'>
+                    <form action={ searchAnime }>
                         <input 
                             type="text" 
                             name="searchQuery" 
