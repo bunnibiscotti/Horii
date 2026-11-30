@@ -51,7 +51,13 @@ export default function Home() {
             </section>
             <section className="topAnime">
                     {topAnime.map((anime) => {
-                        return <Card title={anime.title} aImage={anime.images.jpg.image_url} altImage={`${anime.title} Image`} description={anime.synopsis}/>
+                        return <Card
+                                    key={anime.mal_id} 
+                                    title={anime.title} 
+                                    aImage={anime.images.jpg.image_url} 
+                                    altImage={`${anime.title} Image`} 
+                                    description={anime.synopsis}
+                                />
                     })}
             </section>
         </>
