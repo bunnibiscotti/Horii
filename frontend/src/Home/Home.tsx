@@ -7,6 +7,15 @@ export default function Home() {
     interface Anime {
         mal_id: number;
         title: string;
+        images: {
+            jpg: {
+                image_url: string;
+            };
+            webp: {
+                image_url: string;
+            };
+        }
+        synopsis: string;
     }
 
     const [topAnime, setTopAnime] = useState<Anime[]>([]);
@@ -31,6 +40,8 @@ export default function Home() {
         fetchTopAnime();
     }, [])
 
+    console.log(topAnime)
+
 
     return (
         <>
@@ -40,7 +51,7 @@ export default function Home() {
             </section>
             <section className="topAnime">
                     {topAnime.map((anime) => {
-                        return <Card title={anime.title}/>
+                        return <Card title={anime.title} aImage={anime.images.jpg.image_url} altImage={`${anime.title} Image`} description={anime.synopsis}/>
                     })}
             </section>
         </>

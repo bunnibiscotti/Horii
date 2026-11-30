@@ -1,17 +1,18 @@
 .topAnime {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 50px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-shrink: 0;
+    gap: 15px;
 }
 
+/* - Find out how to change the position to be to the side of the card */
 
-/* 
-@layer components;
-
-@layer components {
-    .topAnime {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 50px;
-    }
-} */
+.modal-container {
+    position: absolute; 
+    background-color: rgba(0, 0, 0, .7);
+    width: auto;
+    height: auto;
+    color: white;
+}
