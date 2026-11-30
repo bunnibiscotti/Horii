@@ -19,6 +19,7 @@ export default function Home() {
     }
 
     const [topAnime, setTopAnime] = useState<Anime[]>([]);
+    const [upcomingAnime, setUpcomingAnime] = useState<Anime[]>([]);
 
 
     useEffect(() => {
@@ -40,6 +41,26 @@ export default function Home() {
         fetchTopAnime();
     }, [])
 
+
+    useEffect(() => {
+        const fetchUpcomingAnime = async () => {
+            try {
+                const response = await fetch("https://api.tenrai.org/v1/seasons/upcoming")
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch upcoming animes.")
+                }
+                const jRespond = await response.json();
+                setUpcomingAnime(jRespond.data);
+            } catch (err) {
+                console.log(`${err} in fetching the response.`)
+            } finally {
+                console.log("Upcoming Anime fetching completed.")
+            }
+        }
+        fetchUpcomingAnime();
+    }, [])
+
     console.log(topAnime)
 
 
@@ -49,6 +70,7 @@ export default function Home() {
                 <Search />
                 <br />
             </section>
+            <h3>Top Animes:</h3>
             <section className="topAnime">
                     {topAnime.map((anime) => {
                         return <Card
@@ -56,6 +78,19 @@ export default function Home() {
                                     title={anime.title} 
                                     aImage={anime.images.jpg.image_url} 
                                     altImage={`${anime.title} Image`} 
+                                    description={anime.synopsis}
+                                />
+                    })}
+            </section>
+
+            <h3>Upcoming Anime:</h3>
+            <section className="upcomingAnime">
+                    {upcomingAnime.map((anime) => {
+                        return <Card 
+                                    key={anime.mal_id}
+                                    title={anime.title}
+                                    aImage={anime.images.jpg.image_url}
+                                    altImage={`${anime.title} Image`}
                                     description={anime.synopsis}
                                 />
                     })}
