@@ -11,7 +11,7 @@
         margin: 5px;
         position: sticky;
         top: 0;
-        background: palegreen;
+        background: #402F3F;
         height: 50px;
         display: flex;
         align-items: center;
@@ -36,11 +36,12 @@
 
     a {
         text-decoration: none;
-        color: black;
+        color: white;
     }
 
     .auth a {
-        background-color: aliceblue;
+        background-color: white;
+        color: #402F3F;
         padding: 10px;
         margin: -5px;
         border-radius: 10px;
