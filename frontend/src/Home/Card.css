@@ -1,8 +1,7 @@
 .anime-cards {
-    display: flex;
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-shrink: 0;
+    margin: 5px;
+    position: relative;
+    display: inline-block;
 }
 
 .anime-cards img {
@@ -10,21 +9,16 @@
     width: 225px;
 }
 
-
-/* .topAnime {
-    position: relative;
-    display: flex;
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-shrink: 0;
-    gap: 15px;
-}
-
-
 .modal-container {
-    position: absolute; 
-    background-color: rgba(0, 0, 0, .7);
-    width: auto;
-    height: auto;
+    position: absolute;
+    margin-left: 5px;
+    top: 0%;
+    left: 100%;
+    z-index: 10;
+    pointer-events: none;
+    overflow-y: auto;
+    width: 220px;
+    height: 318px;
+    background-color: rgba(0, 0, 0, .8);
     color: white;
-} */
+}

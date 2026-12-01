@@ -1,3 +1,5 @@
-/* .topAnime {
-    margin-top: 50px;
-} */
+.topAnime, .upcomingAnime {
+    display: flex;
+    justify-content: flex-start;
+    overflow-x: auto;
+}

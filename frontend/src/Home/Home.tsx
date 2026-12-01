@@ -82,6 +82,7 @@ export default function Home() {
                                 />
                     })}
             </section>
+            <br />
 
             <h3>Upcoming Anime:</h3>
             <section className="upcomingAnime">
