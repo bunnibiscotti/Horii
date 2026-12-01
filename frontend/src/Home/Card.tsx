@@ -29,6 +29,11 @@ export default function Card({ title, aImage, altImage, description }: CardProps
                         <p>{ description} </p>
                     </div>
                 ): null}
+                { isHovered ? (
+                    <div className='add-button'>
+                        <button>Add to Library</button>
+                    </div>
+                ): null}
             </div>
         </>
     )
