@@ -16,7 +16,8 @@
 }
 
 .add-button button {
-    background-color: greenyellow;
+    background-color: #16a085;
+    color: white;
     border-radius: 10px;
     border-color: transparent;
     padding: 7px;
@@ -30,7 +31,7 @@
     left: 100%;
     z-index: 10;
     pointer-events: none;
-    overflow-y: auto;
+    overflow-y: hidden;
     width: 220px;
     height: 318px;
     background-color: rgba(0, 0, 0, .6);
