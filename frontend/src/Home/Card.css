@@ -1,4 +1,17 @@
-.topAnime {
+.anime-cards {
+    display: flex;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+.anime-cards img {
+    height: 318px;
+    width: 225px;
+}
+
+
+/* .topAnime {
     position: relative;
     display: flex;
     justify-content: flex-start;
@@ -7,7 +20,6 @@
     gap: 15px;
 }
 
-/* - Find out how to change the position to be to the side of the card */
 
 .modal-container {
     position: absolute; 
@@ -15,4 +27,4 @@
     width: auto;
     height: auto;
     color: white;
-}
+} */

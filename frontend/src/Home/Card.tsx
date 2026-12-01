@@ -14,7 +14,7 @@ export default function Card({ title, aImage, altImage, description }: CardProps
 
     return (
         <>
-            <div className='topAnime'
+            <div className='anime-cards'
                 onMouseEnter={() => {
                     setIsHovered(true)
                 }}
@@ -23,12 +23,12 @@ export default function Card({ title, aImage, altImage, description }: CardProps
                 }}
             >
                 <img src={ aImage } alt={ altImage } />
-                { isHovered ? (
+                {/* { isHovered ? (
                     <div className='modal-container'>
                         <h3>{ title }</h3>
                         <p>{ description} </p>
                     </div>
-                ): null}
+                ): null} */}
             </div>
         </>
     )
