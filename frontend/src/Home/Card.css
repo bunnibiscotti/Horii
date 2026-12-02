@@ -9,6 +9,10 @@
     width: 225px;
 }
 
+.anime-cards img:hover {
+    filter: brightness(60%);
+}
+
 .add-button {
     position: absolute;
     left: 15%;
