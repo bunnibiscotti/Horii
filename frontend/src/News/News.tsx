@@ -4,7 +4,7 @@ export default function News() {
     const [message, setMessage] = useState('Loading...');
 
     useEffect(() => {
-        fetch('http://localhost:3000/news')
+        fetch('http://localhost:5000/news')
             .then(res => res.text())
             .then(data => {
                 console.log('Got from backend:', data);
