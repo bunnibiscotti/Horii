@@ -8,7 +8,7 @@ app.use(express.json())
 
 app.get('/news', (req, res) => {
     console.log("You have found your way to the news page.")
-    res.send('Test to the page!')
+    res.send('I like frogs')
 })
 
 app.listen(3000, () => {
