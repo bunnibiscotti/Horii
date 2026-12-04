@@ -81,7 +81,7 @@ router.get('/profile', protect, (req, res) => {
 })
 
 //logout
-router.post('logout', (req, res) => {
+router.post('/logout', (req, res) => {
     res.cookie('token', '', { ...cookieOption, maxAge: 1});
     res.json({ message: 'Logged out successfully!' });
 })

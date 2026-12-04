@@ -1,12 +1,15 @@
+import dotenv from 'dotenv'
 import express from 'express'
 import cors from 'cors'
-import dotenv from 'dotenv'
 import cookieParser from 'cookie-parser'
 import authRoutes from './routes/auth.js'
 
 
-dotenv.config();
 const app = express();
+dotenv.config();
+
+
+console.log("Allowed origin:", process.env.CLIENT_URL || 'http://localhost:5173')
 
 app.use(cors({
     origin: process.env.CLIENT_URL || 'http://localhost:5173',
