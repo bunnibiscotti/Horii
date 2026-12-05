@@ -25,7 +25,7 @@ export default function Header({ user, setUser }: any) {
                         <NavLink to="/login">Login</NavLink>
                         <NavLink to="/register">Sign Up</NavLink>
                     </div>
-                )  : (
+                ) : (
                     <div className="logged-in">
                         <p>{user.name}</p>
                         <button onClick={logout}>Logout</button>
