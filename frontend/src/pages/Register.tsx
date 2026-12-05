@@ -25,7 +25,7 @@ export default function Reguster({ setUser }: any) {
                 { withCredentials: true }
             )
             console.log("Logged in as ", response.data.user.name);
-            setUser(response.data);
+            setUser(response.data.user);
             navigate("/");
         } catch (err) {
             setError(`Registration failed: ${err}`);

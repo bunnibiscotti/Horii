@@ -23,7 +23,7 @@ export default function Login({ setUser }: any) {
                 { withCredentials: true }
             )
             console.log("Logged in as ", response.data.user.name);
-            setUser(response.data);
+            setUser(response.data.user);
             navigate("/");
         } catch (err) {
             setError(`Invalid email or passowrd! ${err}`);
