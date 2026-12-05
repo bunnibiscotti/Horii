@@ -12,6 +12,8 @@ axios.defaults.withCredentials = true;
 
 function App() {
 
+  
+
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -36,9 +38,9 @@ function App() {
 
   return (
     <>
-      <Page />
+      <Page user={user} setUser={setUser}/>
       <Routes>
-        <Route path="/" element={<Home />}/>
+        <Route path="/" element={<Home/>}/>
         <Route path="/groups" element={<><p>ti</p></>}/>
         <Route path="/login" element={<Login setUser={setUser}/>}/>
         <Route path="/register" element={<Register setUser={setUser}/>}/>

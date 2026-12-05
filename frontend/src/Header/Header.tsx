@@ -1,7 +1,17 @@
 import { NavLink } from "react-router-dom"
 import './Header.css'
+import axios from "axios"
 
-export default function Header() {
+export default function Header({ user, setUser }: any) {
+
+    const logout = async () => {
+        try {
+            await axios.post("http://localhost:5000/api/auth/logout");
+        } finally {
+            setUser(null);
+        }
+    }
+
     return (
         <>
             <header>
@@ -10,11 +20,17 @@ export default function Header() {
                     <NavLink to="/groups">Groups</NavLink>
                     <NavLink to="/news">News</NavLink>
                 </nav>
-
-                <div className="auth">
-                    <NavLink to="/login">Login</NavLink>
-                    <NavLink to="/register">Sign Up</NavLink>
-                </div>
+                { !user ? (
+                    <div className="auth">
+                        <NavLink to="/login">Login</NavLink>
+                        <NavLink to="/register">Sign Up</NavLink>
+                    </div>
+                )  : (
+                    <div className="logged-in">
+                        <p>{user.name}</p>
+                        <button onClick={logout}>Logout</button>
+                    </div>
+                )}
             </header>
         </>
     )
