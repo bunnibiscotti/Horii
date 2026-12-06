@@ -86,4 +86,32 @@ router.post('/logout', (req, res) => {
     res.json({ message: 'Logged out successfully!' });
 })
 
+
+
+router.post('/library', protect, async (req, res) => {
+    try {
+        const mal_id = req.body.mal_id;
+
+        if (!mal_id) {
+            return res.status(400).json({
+                message: "MAL ID is missing"
+            });
+        }
+
+        const result = await pool.query(
+            "INSERT INTO library (user_id, mal_id) VALUES ($1, $2) RETURNING *",
+            [req.user.id, mal_id]
+        );
+
+        return res.status(201).json({
+            message: "Successfully added to library.",
+            data: result.rows[0]
+        });
+
+    } catch (err) {
+        console.error("DATABASE ERROR:", err);
+        return res.status(500).json({ message: err.message });
+    }
+});
+
 export default router;

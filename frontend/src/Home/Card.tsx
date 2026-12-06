@@ -1,16 +1,29 @@
 import { useState } from 'react';
 import './Card.css'
+import axios from 'axios';
 
 interface CardProps {
+    unique_id: number;
     title: string;
     aImage: string;
     altImage: string;
     description: string;
 }
 
-export default function Card({ title, aImage, altImage, description }: CardProps ) {
+export default function Card({ unique_id, title, aImage, altImage, description }: CardProps ) {
 
     const [isHovered, setIsHovered] = useState<boolean>(false);
+    const addToLibrary = async () => {
+
+        try {
+            await axios.post("http://localhost:5000/api/auth/library", {
+                mal_id: unique_id
+            })
+            console.log(`Sending ${unique_id}`)
+        } catch (err) {
+            console.error(err)
+        }
+    }
 
     return (
         <>
@@ -31,7 +44,7 @@ export default function Card({ title, aImage, altImage, description }: CardProps
                 ): null}
                 { isHovered ? (
                     <div className='add-button'>
-                        <button>Add to Library</button>
+                        <button onClick={addToLibrary}>Add to Library</button>
                     </div>
                 ): null}
             </div>

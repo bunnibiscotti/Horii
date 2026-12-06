@@ -75,6 +75,7 @@ export default function Home() {
                     {topAnime.map((anime) => {
                         return <Card
                                     key={anime.mal_id} 
+                                    unique_id={anime.mal_id}
                                     title={anime.title} 
                                     aImage={anime.images.jpg.image_url} 
                                     altImage={`${anime.title} Image`} 
@@ -83,12 +84,12 @@ export default function Home() {
                     })}
             </section>
             <br />
-
             <h3>Upcoming Anime:</h3>
             <section className="upcomingAnime">
                     {upcomingAnime.map((anime) => {
                         return <Card 
                                     key={anime.mal_id}
+                                    unique_id={anime.mal_id}
                                     title={anime.title}
                                     aImage={anime.images.jpg.image_url}
                                     altImage={`${anime.title} Image`}
