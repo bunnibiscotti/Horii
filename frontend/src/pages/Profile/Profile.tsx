@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
 import Card from "../../Home/Card";
+import "./Profile.css"
 
 
 
@@ -8,20 +9,9 @@ export default function Profile() {
 
     interface LibraryAnime {
         mal_id: number;
-    }
-
-    interface Anime {
-        mal_id: number;
         title: string;
-        images: {
-            jpg: {
-                image_url: string;
-            };
-            webp: {
-                image_url: string;
-            };
-        };
         synopsis: string;
+        image_url_jpg: string;
     }
 
     const [library, setLibrary] = useState<LibraryAnime[]>([]);
@@ -43,18 +33,20 @@ export default function Profile() {
 
     return (
         <>
-            {/* {
+
+        <h3>Current Library:</h3>
+            {
                 library.map((anime) => {
-                    <Card 
-                        key={anime.mal_id}
-                        unique_id={anime.mal_id}
-                        title={anime.title} 
-                        aImage={anime.images.jpg.image_url} 
-                        altImage={`${anime.title} Image`} 
-                        description={anime.synopsis}       
-                    />
+                    return <Card 
+                                key={anime.mal_id}
+                                unique_id={anime.mal_id}
+                                title={anime.title} 
+                                aImage={anime.image_url_jpg} 
+                                altImage={`${anime.title} Image`} 
+                                description={anime.synopsis}       
+                            />
                 })
-            } */}
+            }
         </>
     )
 }
