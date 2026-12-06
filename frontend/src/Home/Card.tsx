@@ -17,7 +17,12 @@ export default function Card({ unique_id, title, aImage, altImage, description }
 
         try {
             await axios.post("http://localhost:5000/api/auth/library", {
-                mal_id: unique_id
+                mal_id: unique_id,
+                title: title,
+                synopsis: description,
+                image_url_jpg: aImage
+            }, {
+                withCredentials: true
             })
             console.log(`Sending ${unique_id}`)
         } catch (err) {

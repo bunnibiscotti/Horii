@@ -90,17 +90,18 @@ router.post('/logout', (req, res) => {
 
 router.post('/library', protect, async (req, res) => {
     try {
-        const mal_id = req.body.mal_id;
+        const { mal_id, title, synopsis, image_url_jpg } = req.body;
+        // const image_url_webp = images.webp.image_url; keeping for potential backup/secondary images.
 
-        if (!mal_id) {
+        if (!mal_id || !title || !image_url_jpg) {
             return res.status(400).json({
                 message: "MAL ID is missing"
             });
         }
 
         const result = await pool.query(
-            "INSERT INTO library (user_id, mal_id) VALUES ($1, $2) RETURNING *",
-            [req.user.id, mal_id]
+            "INSERT INTO library (user_id, mal_id, title, synopsis, image_url_jpg) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+            [req.user.id, mal_id, title, synopsis, image_url_jpg]
         );
 
         return res.status(201).json({
@@ -113,5 +114,19 @@ router.post('/library', protect, async (req, res) => {
         return res.status(500).json({ message: err.message });
     }
 });
+
+router.get("/library", protect, async (req, res) => {
+    try {
+        const response = await pool.query(
+            "SELECT * FROM library WHERE user_id = $1",
+            [req.user.id]
+        )
+    
+        res.json(response.rows);
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ message: `${err.message}`})
+    }
+})
 
 export default router;

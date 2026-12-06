@@ -17,7 +17,7 @@ export default function Header({ user, setUser }: any) {
             <header>
                 <nav>
                     <NavLink to="/">Browse</NavLink>
-                    <NavLink to="/groups">Groups</NavLink>
+                    {/* <NavLink to="/groups">Groups</NavLink> */}
                     <NavLink to="/news">News</NavLink>
                 </nav>
                 { !user ? (
@@ -27,7 +27,7 @@ export default function Header({ user, setUser }: any) {
                     </div>
                 ) : (
                     <div className="logged-in">
-                        <p>{user.name}</p>
+                        <NavLink to="/profile">{user.name}</NavLink>
                         <button onClick={logout}>Logout</button>
                     </div>
                 )}
