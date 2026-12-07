@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './Card.css'
 import axios from 'axios';
 
@@ -13,6 +13,25 @@ interface CardProps {
 export default function Card({ unique_id, title, aImage, altImage, description }: CardProps ) {
 
     const [isHovered, setIsHovered] = useState<boolean>(false);
+    const [hasMalId, setHasMalId] = useState<boolean>(false);
+    const [libraryMalId, setLibraryMalId] = useState<any>([]);
+    
+    useEffect(() => {
+        const getMalId = async () => {
+            try {
+                const response = await axios.get("http://localhost:5000/api/auth/library", { withCredentials: true});
+        
+                setLibraryMalId(response.data);
+            } catch (err) {
+                console.error(err)
+            }
+        }
+        getMalId()
+    }, [])
+
+    
+
+    // const hasMalId = Object.values(libraryMalId).includes(52991);
     const addToLibrary = async () => {
 
         try {
@@ -30,11 +49,14 @@ export default function Card({ unique_id, title, aImage, altImage, description }
         }
     }
 
+    // const hasMalId = JSON.stringify(libraryMalId).includes("52991");
+
     return (
         <>
             <div className='anime-cards'
                 onMouseEnter={() => {
                     setIsHovered(true)
+                    setHasMalId(JSON.stringify(libraryMalId).includes(`${unique_id}`))
                 }}
                 onMouseLeave={() => {
                     setIsHovered(false)
@@ -48,9 +70,15 @@ export default function Card({ unique_id, title, aImage, altImage, description }
                     </div>
                 ): null}
                 { isHovered ? (
-                    <div className='add-button'>
-                        <button onClick={addToLibrary}>Add to Library</button>
-                    </div>
+                    !hasMalId ? (
+                        <div className='add-button'>
+                            <button onClick={addToLibrary}>Add to Library</button>
+                        </div>
+                    ) : (
+                        <div className='remove-button'>
+                            <button onClick={addToLibrary}>Remove from Library</button>
+                        </div>                      
+                    )
                 ): null}
             </div>
         </>

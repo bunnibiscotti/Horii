@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import Card from "./Card";
 import Search from "../Search/Search"
 import "./Home.css"
-import axios from "axios";
 
 export default function Home() {
     interface Anime {
@@ -21,7 +20,6 @@ export default function Home() {
 
     const [topAnime, setTopAnime] = useState<Anime[]>([]);
     const [upcomingAnime, setUpcomingAnime] = useState<Anime[]>([]);
-    const [library, setLibrary] = useState<number[]>([]);
 
 
     useEffect(() => {
@@ -63,25 +61,7 @@ export default function Home() {
         fetchUpcomingAnime();
     }, [])
 
-    useEffect(() => {
-        const fetchLibrary = async () => {
-            try {
-                const response = await axios.get(
-                    "http://localhost:5000/api/auth/library",
-                    { withCredentials: true }
-                );
-
-                setLibrary(response.data);
-            } catch (err) {
-                console.error(err)
-            }
-        }
-        fetchLibrary();
-    }, [])
-
     console.log(topAnime)
-
-    console.log("Library:", library)
 
 
     return (
@@ -117,10 +97,7 @@ export default function Home() {
                                 />
                     })}
             </section>
-            <h3>Library:</h3>
-            <section className="currentLibrary">
-
-            </section>
+            <br />
         </>
     )
 }

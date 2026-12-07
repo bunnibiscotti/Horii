@@ -13,15 +13,24 @@
     filter: brightness(60%);
 }
 
-.add-button {
+.add-button, .remove-button {
     position: absolute;
     left: 15%;
     bottom: 25px;
 }
 
 .add-button button {
-    background-color: #16a085;
     color: white;
+    background-color: #16a085;
+    border-radius: 10px;
+    border-color: transparent;
+    padding: 7px;
+    width: 150px;
+}
+
+.remove-button button {
+    color: white;
+    background-color: #f14f49;
     border-radius: 10px;
     border-color: transparent;
     padding: 7px;
