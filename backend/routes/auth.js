@@ -129,4 +129,19 @@ router.get("/library", protect, async (req, res) => {
     }
 })
 
+router.delete("/library/:mal_id", protect, async (req, res) => {
+    try {
+        const { mal_id } = req.params;
+
+        await pool.query(
+            "DELETE FROM library WHERE mal_id = $1 AND user_id = $2 RETURNING *",
+            [mal_id, req.user.id]
+        );
+
+        res.status(200).json({ message: `Successfully removed from library!`});
+    } catch (err) {
+        res.status(500).json({ message: `Unable to delete, ${err}`});
+    }
+})
+
 export default router;

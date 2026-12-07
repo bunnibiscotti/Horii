@@ -30,10 +30,7 @@ export default function Card({ unique_id, title, aImage, altImage, description }
     }, [])
 
     
-
-    // const hasMalId = Object.values(libraryMalId).includes(52991);
     const addToLibrary = async () => {
-
         try {
             await axios.post("http://localhost:5000/api/auth/library", {
                 mal_id: unique_id,
@@ -49,7 +46,17 @@ export default function Card({ unique_id, title, aImage, altImage, description }
         }
     }
 
-    // const hasMalId = JSON.stringify(libraryMalId).includes("52991");
+    const removeFromLibrary = async () => {
+        try {
+            await axios.delete(`http://localhost:5000/api/auth/library/${unique_id}`)
+                .then(() => {
+                    console.log(`Successfully removed: ${unique_id}`);
+                });
+        } catch (err) {
+            console.error("Unable to delete,", err);
+        }
+    }
+
 
     return (
         <>
@@ -76,7 +83,7 @@ export default function Card({ unique_id, title, aImage, altImage, description }
                         </div>
                     ) : (
                         <div className='remove-button'>
-                            <button onClick={addToLibrary}>Remove from Library</button>
+                            <button onClick={removeFromLibrary}>Remove from Library</button>
                         </div>                      
                     )
                 ): null}
