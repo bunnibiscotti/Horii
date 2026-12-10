@@ -19,7 +19,7 @@ export default function Card({ unique_id, title, aImage, altImage, description }
     useEffect(() => {
         const getMalId = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/api/auth/library", { withCredentials: true});
+                const response = await axios.get("/api/auth/library", { withCredentials: true});
         
                 setLibraryMalId(response.data);
             } catch (err) {
@@ -32,7 +32,7 @@ export default function Card({ unique_id, title, aImage, altImage, description }
     
     const addToLibrary = async () => {
         try {
-            await axios.post("http://localhost:5000/api/auth/library", {
+            await axios.post("/api/auth/library", {
                 mal_id: unique_id,
                 title: title,
                 synopsis: description,
@@ -48,7 +48,7 @@ export default function Card({ unique_id, title, aImage, altImage, description }
 
     const removeFromLibrary = async () => {
         try {
-            await axios.delete(`http://localhost:5000/api/auth/library/${unique_id}`)
+            await axios.delete(`/api/auth/library/${unique_id}`)
                 .then(() => {
                     console.log(`Successfully removed: ${unique_id}`);
                 });

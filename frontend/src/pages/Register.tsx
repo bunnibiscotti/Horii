@@ -20,7 +20,7 @@ export default function Reguster({ setUser }: any) {
 
         try {
             const response = await axios.post(
-                "http://localhost:5000/api/auth/register",
+                "/api/auth/register",
                 { name, email, password },
                 { withCredentials: true }
             )

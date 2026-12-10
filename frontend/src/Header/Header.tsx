@@ -6,7 +6,7 @@ export default function Header({ user, setUser }: any) {
 
     const logout = async () => {
         try {
-            await axios.post("http://localhost:5000/api/auth/logout");
+            await axios.post("/api/auth/logout");
         } finally {
             setUser(null);
         }

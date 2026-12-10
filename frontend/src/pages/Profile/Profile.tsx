@@ -19,7 +19,7 @@ export default function Profile() {
     useEffect(() => {
         const fetchLibrary = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/api/auth/library", { withCredentials:  true });
+                const response = await axios.get("/api/auth/library", { withCredentials:  true });
 
                 setLibrary(response.data);
             } catch (err) {
